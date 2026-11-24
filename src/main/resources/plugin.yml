@@ -1,0 +1,88 @@
+name: AbyssalDominionTrade
+version: 3.1.0
+main: com.abyssaldominion.trade.AbyssalTradePlugin
+api-version: '26.2'
+description: GUI driven trade menu with Oraxen, eco items, eco armour and crate key support.
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - Oraxen
+  - EcoItems
+  - EcoArmor
+  - ExcellentCrates
+
+commands:
+  abyssaldominion:
+    description: Open the Abyssal Dominion trade menu or manage trades.
+    usage: /adtrade help
+    aliases: [adtrade, adt, abyssaltrade]
+    permission: abyssaldominion.use
+    permission-message: '&cYou do not have permission to use Abyssal Dominion trades.'
+
+    version:
+      description: Show the plugin version and author
+      usage: /adtrade version
+      permission: abyssaldominion.version
+      permission-message: '&cYou do not have permission to view the plugin version.'
+
+permissions:
+  abyssaldominion.use:
+    description: Open the trade menu and use trades.
+    default: true
+  abyssaldominion.version:
+    description: Allows viewing the plugin version
+    default: true
+  abyssaldominion.trade.*:
+    description: Access to every configured trade that uses per-trade permissions.
+    default: false
+    children:
+      abyssaldominion.trade.ruby_adept_key: true
+      abyssaldominion.trade.money_adept_key: true
+      abyssaldominion.trade.eco_item_trade: true
+      abyssaldominion.trade.eco_armor_trade: true
+  abyssaldominion.trade.ruby_adept_key:
+    description: Example trade permission (Ruby Hoard to Adept Key).
+    default: true
+  abyssaldominion.trade.money_adept_key:
+    description: Example trade permission (10,000 coins to Adept Key).
+    default: true
+  abyssaldominion.trade.eco_item_trade:
+    description: Example trade permission (eco item trade).
+    default: true
+  abyssaldominion.trade.eco_armor_trade:
+    description: Example trade permission (eco armour trade).
+    default: true
+  abyssaldominion.admin:
+    description: Full access to the trade editor and administrative commands.
+    default: op
+    children:
+      abyssaldominion.admin.create: true
+      abyssaldominion.admin.edit: true
+      abyssaldominion.admin.delete: true
+      abyssaldominion.admin.reload: true
+      abyssaldominion.admin.editor: true
+      abyssaldominion.admin.logs: true
+  abyssaldominion.admin.create:
+    description: Create new trades from the editor.
+    default: op
+  abyssaldominion.admin.edit:
+    description: Edit existing trades.
+    default: op
+  abyssaldominion.admin.delete:
+    description: Delete trades.
+    default: op
+  abyssaldominion.admin.reload:
+    description: Reload the plugin configuration and trades.
+    default: op
+  abyssaldominion.admin.editor:
+    description: Open the in-game trade editor.
+    default: op
+  abyssaldominion.admin.logs:
+    description: Read the trade log in game.
+    default: op
+  abyssaldominion.bypass.cooldown:
+    description: Ignore per-trade cooldowns.
+    default: op
+  abyssaldominion.bypass.limit:
+    description: Ignore per-trade maximum uses.
+    default: op

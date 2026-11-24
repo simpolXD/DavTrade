@@ -1,0 +1,57 @@
+# ==========================================================================================
+#  AbyssalDominionTrade - main configuration
+#  Paper 26.2  •  v3.0  •  by simp0ol
+#
+#  GUI text lives in gui.yml      •  player/console responses live in lang.yml
+#  trades live in trades.yml      •  created and edited in game with /adtrade editor
+#  trade history is written to trade-log.txt
+# ==========================================================================================
+
+economy:
+  # Money is provided by Vault (EssentialsX, CMI, ...). Without Vault, money costs and
+  # rewards are disabled and the console warns you once.
+  currency-symbol: "$"
+  # Decimal format used for prices, money rewards and placeholders.
+  money-format: "#,###.##"
+
+trade:
+  # Show a confirmation screen before a trade runs.
+  confirm: true
+  # Item matching: "exact" compares the whole item (safest for Oraxen / eco items),
+  # "pdc" only compares material + persistent data (more forgiving when items are renamed).
+  matching: exact
+  # Close the menu after a successful trade.
+  close-after-trade: false
+  # Use the per-trade permission node from trades.yml. Disable to only require
+  # abyssaldominion.use for every trade.
+  use-trade-permissions: true
+
+# Every completed trade attempt is appended here so you can audit who traded what.
+trade-log:
+  enabled: true
+  # Relative to plugins/AbyssalDominionTrade/
+  file: "trade-log.txt"
+  # How many lines /adtrade logs shows by default.
+  lines: 20
+
+crate-keys:
+  # Crate key rewards are handed out with a command so they work with ExcellentCrates,
+  # CrazyCrates, CrateReloaded, ... Placeholders: %player%, %key%, %amount%.
+  # Set to "" to give a stored key item instead (store one by dragging the key onto the
+  # reward slot in the editor, or set crate-keys.items.<key> to a base64 item).
+  give-command: "excellentcrates key give %player% %key% %amount%"
+  take-command: ""
+  # Optional key item snapshots, used for display and as an alternative delivery method.
+  # The editor writes these for you when you drag a key into a reward slot.
+  items: {}
+
+limits:
+  # Defaults for trades created in the in-game editor.
+  default-max-uses: 0
+  default-cooldown-seconds: 0
+
+sounds:
+  click: "minecraft:ui.button.click"
+  success: "minecraft:entity.player.levelup"
+  fail: "minecraft:entity.villager.no"
+  open: "minecraft:block.ender_chest.open"

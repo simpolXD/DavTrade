@@ -1,0 +1,263 @@
+# ==========================================================================================
+#  AbyssalDominionTrade - GUI text and layout
+#  Every string and material shown inside the /adtrade menus is edited here.
+#
+#  FORMATTING
+#    MiniMessage tags:  <gradient:#FA7CBB:#F14658><bold>Text</bold></gradient>
+#    <bold> <white> <red> <dark_gray> <#RRGGBB> <font:minecraft:uniform> ...
+#    Legacy codes work too:  &b &l &#RRGGBB
+#
+#    small-caps: true  converts letters to Unicode small capitals, the same style as
+#    "ᴀᴅᴇᴘᴛ ᴋᴇʏ" crate keys. Existing small-caps characters are left untouched.
+#    Italics are always stripped from menu text, so no line is ever <i> or &o.
+#
+#  PLACEHOLDERS
+#    {cost} {reward} {name} {id} {category} {permission} {cooldown} {uses} {limit}
+#    {balance} {page} {pages} {type} {value} {trade} {amount} {order} {status}
+#    A lore line that contains a placeholder with an empty value is hidden automatically,
+#    so "Cooldown: {cooldown}s" only shows for trades that actually have a cooldown.
+#    Any %placeholderapi% placeholder works in every line as well.
+# ==========================================================================================
+
+small-caps: true
+
+# Used behind every menu (the glass pane background).
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+trade-menu:
+  title: "<gradient:#3be8ff:#1b4fd8><bold>Abyssal Dominion</bold></gradient> <dark_gray>|</dark_gray> <gray>Trades"
+  rows: 6
+  # Show the reward item's own name (its gradient / design) on the trade icon.
+  # Set to false to show your own trade name from trades.yml instead.
+  prefer-item-name: true
+  # Keep the reward item's own lore above the trade information.
+  keep-item-lore: true
+  # Used only when a trade has neither item to show.
+  fallback-material: EMERALD
+  balance:
+    # Set to false to hide the balance icon (it is always hidden without Vault).
+    show: true
+    material: GOLD_INGOT
+    name: "<gradient:#ffd166:#f7b801><bold>Balance</bold></gradient>"
+    lore:
+      - "<gradient:#3be8ff:#1b4fd8>────────────────</gradient>"
+      - "<gray>Your coins:</gray> <white>{balance}</white>"
+  previous-page:
+    material: ARROW
+    name: "<gradient:#ffd166:#f7b801>Previous page</gradient>"
+    lore:
+      - "<gray>Page</gray> <white>{page}</white> <gray>of</gray> <white>{pages}</white>"
+  next-page:
+    material: ARROW
+    name: "<gradient:#ffd166:#f7b801>Next page</gradient>"
+    lore:
+      - "<gray>Page</gray> <white>{page}</white> <gray>of</gray> <white>{pages}</white>"
+  close:
+    material: BARRIER
+    name: "<gradient:#ff4d6d:#c9184a>Close</gradient>"
+    lore:
+      - "<gray>Click to leave the menu</gray>"
+  item-lore:
+    - "<gradient:#3be8ff:#1b4fd8>────────────────</gradient>"
+    - "<gradient:#ff4d6d:#f14658>◆</gradient> <gray>Cost:</gray> <white>{cost}</white>"
+    - "<gradient:#70e000:#38b000>◆</gradient> <gray>Reward:</gray> <white>{reward}</white>"
+    - "<gradient:#b388ff:#7c4dff>◆</gradient> <gray>Category:</gray> <white>{category}</white>"
+    - "<gradient:#ffd166:#f7b801>◆</gradient> <gray>Cooldown:</gray> <white>{cooldown}s</white>"
+    - "<gradient:#4cc9f0:#4361ee>◆</gradient> <gray>Uses left:</gray> <white>{uses}</white>"
+  click-line: "<gradient:#70e000:#38b000>»</gradient> <gray>Click to trade</gray>"
+  locked-line: "<gradient:#ff4d6d:#c9184a>»</gradient> <gray>Locked - no permission</gray>"
+
+confirm-menu:
+  title: "<gradient:#3be8ff:#1b4fd8><bold>Confirm</bold></gradient> <dark_gray>|</dark_gray> <gray>Trade"
+  arrow:
+    name: "<gradient:#3be8ff:#1b4fd8>»</gradient>"
+    lore: []
+  cost:
+    name: "<gradient:#ff4d6d:#f14658><bold>You pay</bold></gradient>"
+    lore:
+      - "<gradient:#ff4d6d:#f14658>──────────────</gradient>"
+      - "<gradient:#ff4d6d:#f14658>◆</gradient> <white>{cost}</white>"
+  reward:
+    name: "<gradient:#70e000:#38b000><bold>You receive</bold></gradient>"
+    lore:
+      - "<gradient:#70e000:#38b000>──────────────</gradient>"
+      - "<gradient:#70e000:#38b000>◆</gradient> <white>{reward}</white>"
+  confirm:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<gradient:#70e000:#38b000><bold>Confirm trade</bold></gradient>"
+    lore:
+      - "<gray>Cost:</gray> <white>{cost}</white>"
+      - "<gray>Reward:</gray> <white>{reward}</white>"
+      - ""
+      - "<gradient:#ffd166:#f7b801>Click to buy</gradient>"
+  cancel:
+    material: RED_STAINED_GLASS_PANE
+    name: "<gradient:#ff4d6d:#c9184a><bold>Cancel</bold></gradient>"
+    lore:
+      - "<gray>Go back to the trade menu</gray>"
+
+editor:
+  list-title: "<gradient:#3be8ff:#1b4fd8><bold>Trade editor</bold></gradient> <dark_gray>|</dark_gray> <gray>All trades"
+  list-item-lore:
+    - "<gradient:#3be8ff:#1b4fd8>──────────────</gradient>"
+    - "<gray>ID:</gray> <white>{id}</white>"
+    - "<gray>Status:</gray> <white>{status}</white>"
+    - ""
+    - "<gradient:#ffd166:#f7b801>Click to edit</gradient>"
+    - "<gradient:#ff4d6d:#c9184a>Shift-right-click to delete</gradient>"
+  back:
+    material: ARROW
+    name: "<gradient:#ffd166:#f7b801>Back</gradient>"
+    lore:
+      - "<gray>Return to the trade menu</gray>"
+  reload:
+    material: BOOK
+    name: "<gradient:#4cc9f0:#4361ee>Reload</gradient>"
+    lore:
+      - "<gray>Reload config, lang and trades</gray>"
+  create:
+    material: EMERALD
+    name: "<gradient:#70e000:#38b000><bold>Create trade</bold></gradient>"
+    lore:
+      - "<gray>Click and type a new id</gray>"
+      - "<dark_gray>(a-z, 0-9, _ and -)</dark_gray>"
+  close:
+    material: BARRIER
+    name: "<gradient:#ff4d6d:#c9184a>Close</gradient>"
+    lore:
+      - "<gray>Click to leave</gray>"
+  title: "<gradient:#3be8ff:#1b4fd8><bold>Trade editor</bold></gradient> <dark_gray>|</dark_gray> <gray>{trade}"
+  info:
+    # always-name: false keeps the item's designed name on the info icon.
+    always-name: true
+    name: "<gradient:#3be8ff:#1b4fd8><bold>{name}</bold></gradient>"
+    lore:
+      - "<gradient:#3be8ff:#1b4fd8>──────────────</gradient>"
+      - "<gray>ID:</gray> <white>{id}</white>"
+      - "<gray>Cost:</gray> <white>{cost}</white>"
+      - "<gray>Reward:</gray> <white>{reward}</white>"
+      - "<gray>Permission:</gray> <white>{permission}</white>"
+      - "<gray>Cooldown:</gray> <white>{cooldown}s</white>"
+      - "<gray>Max uses:</gray> <white>{limit}</white>"
+      - "<gray>Category:</gray> <white>{category}</white>  <gray>Order:</gray> <white>{order}</white>"
+      - ""
+      - "<gradient:#ffd166:#f7b801>Click to change the display name</gradient>"
+  labels:
+    rewards:
+      material: CHEST
+      name: "<gradient:#70e000:#38b000><bold>Rewards</bold></gradient>"
+      lore:
+        - "<gray>What the player receives.</gray>"
+        - "<gray>Drag an item from your inventory</gray>"
+        - "<gray>into a slot to add it.</gray>"
+    costs:
+      material: GOLD_INGOT
+      name: "<gradient:#ff4d6d:#f14658><bold>Costs</bold></gradient>"
+      lore:
+        - "<gray>What the player pays.</gray>"
+        - "<gray>Drag an item from your inventory</gray>"
+        - "<gray>into a slot to add it.</gray>"
+  empty-reward:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<gradient:#adb5bd:#6c757d>Empty reward slot</gradient>"
+    lore:
+      - "<gray>Drag an item here, or</gray>"
+      - "<gradient:#70e000:#38b000>click '+ Add reward'</gradient> <gray>to type a value</gray>"
+  empty-cost:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<gradient:#adb5bd:#6c757d>Empty cost slot</gradient>"
+    lore:
+      - "<gray>Drag an item here, or</gray>"
+      - "<gradient:#ff4d6d:#f14658>click '+ Add cost'</gradient> <gray>to type a value</gray>"
+  add-reward:
+    material: LIME_DYE
+    name: "<gradient:#70e000:#38b000><bold>+ Add reward</bold></gradient>"
+    lore:
+      - "<gray>Drag an item onto a slot to add it,</gray>"
+      - "<gray>or click here empty handed and type:</gray>"
+      - "<dark_gray>{syntax-reward}</dark_gray>"
+  add-cost:
+    material: RED_DYE
+    name: "<gradient:#ff4d6d:#f14658><bold>+ Add cost</bold></gradient>"
+    lore:
+      - "<gray>Drag an item onto a slot to add it,</gray>"
+      - "<gray>or click here empty handed and type:</gray>"
+      - "<dark_gray>{syntax-cost}</dark_gray>"
+  cost-entry:
+    # {name} is the item's own designed name when the slot holds a real item.
+    name: "<gradient:#ff4d6d:#f14658>Cost:</gradient> <white>{value}</white>"
+    lore:
+      - "<gradient:#ff4d6d:#f14658>──────────────</gradient>"
+      - "<gray>Type:</gray> <white>{type}</white>"
+      - "<gray>Takes:</gray> <white>{value}</white>"
+      - ""
+      - "<gradient:#ffd166:#f7b801>Left/right click</gradient> <gray>amount +1 / -1</gray>"
+      - "<gradient:#ffd166:#f7b801>Shift-left</gradient> <gray>amount +8</gray>"
+      - "<gradient:#ffd166:#f7b801>Shift-right</gradient> <gray>remove</gray>"
+      - "<gradient:#ffd166:#f7b801>Middle-click</gradient> <gray>edit value or id</gray>"
+      - "<gradient:#ffd166:#f7b801>Drag an item here</gradient> <gray>to replace it</gray>"
+  reward-entry:
+    name: "<gradient:#70e000:#38b000>Reward:</gradient> <white>{value}</white>"
+    lore:
+      - "<gradient:#70e000:#38b000>──────────────</gradient>"
+      - "<gray>Type:</gray> <white>{type}</white>"
+      - "<gray>Gives:</gray> <white>{value}</white>"
+      - ""
+      - "<gradient:#ffd166:#f7b801>Left/right click</gradient> <gray>amount +1 / -1</gray>"
+      - "<gradient:#ffd166:#f7b801>Shift-left</gradient> <gray>amount +8</gray>"
+      - "<gradient:#ffd166:#f7b801>Shift-right</gradient> <gray>remove</gray>"
+      - "<gradient:#ffd166:#f7b801>Middle-click</gradient> <gray>edit value or id</gray>"
+      - "<gradient:#ffd166:#f7b801>Drag an item here</gradient> <gray>to replace it</gray>"
+  buttons:
+    permission:
+      material: NAME_TAG
+      name: "<gradient:#4cc9f0:#4361ee>Permission</gradient>"
+      lore:
+        - "<gray>Current:</gray> <white>{value}</white>"
+        - "<gradient:#ffd166:#f7b801>Click to change</gradient>"
+    cooldown:
+      material: CLOCK
+      name: "<gradient:#4cc9f0:#4361ee>Cooldown</gradient>"
+      lore:
+        - "<gray>Current:</gray> <white>{value}</white>"
+        - "<gradient:#ffd166:#f7b801>Click to change</gradient>"
+    max-uses:
+      material: HOPPER
+      name: "<gradient:#4cc9f0:#4361ee>Max uses</gradient>"
+      lore:
+        - "<gray>Current:</gray> <white>{value}</white>"
+        - "<gradient:#ffd166:#f7b801>Click to change</gradient>"
+    category:
+      material: BOOK
+      name: "<gradient:#4cc9f0:#4361ee>Category</gradient>"
+      lore:
+        - "<gray>Current:</gray> <white>{value}</white>"
+        - "<gradient:#ffd166:#f7b801>Click to change</gradient>"
+    order:
+      material: COMPARATOR
+      name: "<gradient:#4cc9f0:#4361ee>Menu order</gradient>"
+      lore:
+        - "<gray>Current:</gray> <white>{value}</white>"
+        - "<gradient:#ffd166:#f7b801>Click to change</gradient>"
+    enabled:
+      material: LIME_DYE
+      name: "<gradient:#70e000:#38b000>Enabled</gradient>"
+      lore:
+        - "<gray>Click to disable this trade</gray>"
+    disabled:
+      material: GRAY_DYE
+      name: "<gradient:#adb5bd:#6c757d>Disabled</gradient>"
+      lore:
+        - "<gray>Click to enable this trade</gray>"
+    save:
+      material: EMERALD_BLOCK
+      name: "<gradient:#70e000:#38b000><bold>Save</bold></gradient>"
+      lore:
+        - "<gray>Write this trade to trades.yml</gray>"
+    delete:
+      material: BARRIER
+      name: "<gradient:#ff4d6d:#c9184a><bold>Delete trade</bold></gradient>"
+      lore:
+        - "<gray>Removes the trade permanently</gray>"

@@ -1,0 +1,62 @@
+# ==========================================================================================
+#  AbyssalDominionTrade - language file (English)
+#  Edit every response the plugin sends to players and the console.
+#
+#  Formatting: MiniMessage tags (<gradient:#3be8ff:#1b4fd8>Text</gradient>, <red>, <bold>,
+#  <#RRGGBB>, ...) and legacy codes (&a, &#RRGGBB, &l) both work.
+#  Icons and small capitals are applied automatically (gui.yml -> small-caps), and italics
+#  are always removed, so you never need to write <i> or &o here.
+# ==========================================================================================
+
+prefix: "<gradient:#3be8ff:#1b4fd8><bold>Abyssal Dominion</bold></gradient> <dark_gray>» </dark_gray><gray>"
+
+no-permission: "<gradient:#ff4d6d:#c9184a>You do not have permission to do that.</gradient>"
+player-only: "<gradient:#ff4d6d:#c9184a>This command can only be used by a player.</gradient>"
+unknown-trade: "<gradient:#ff4d6d:#c9184a>No trade with the id</gradient> <white>{id}</white> <gradient:#ff4d6d:#c9184a>exists.</gradient>"
+trade-disabled: "<gradient:#ff4d6d:#c9184a>That trade is currently disabled.</gradient>"
+trade-no-permission: "<gradient:#ff4d6d:#c9184a>You do not have access to that trade.</gradient>"
+trade-cooldown: "<gradient:#ffb703:#fb8500>This trade is on cooldown for another</gradient> <white>{time}s</white><gradient:#ffb703:#fb8500>.</gradient>"
+trade-limit: "<gradient:#ff4d6d:#c9184a>You reached the maximum uses for this trade.</gradient>"
+cannot-afford: "<gradient:#ff4d6d:#c9184a>You cannot afford this trade.</gradient> <gray>Required:</gray> <white>{cost}</white>"
+trade-success: "<gradient:#38b000:#70e000>Trade complete!</gradient> <gray>You gave</gray> <white>{cost}</white> <gray>and received</gray> <white>{reward}</white><gray>.</gray>"
+inventory-full: "<gradient:#ffb703:#fb8500>Your inventory was full, so the reward was dropped at your feet.</gradient>"
+economy-missing: "<gradient:#ff4d6d:#c9184a>Money trades are unavailable: no Vault economy was found.</gradient>"
+crate-command-missing: "<gradient:#ff4d6d:#c9184a>Crate key rewards are not configured. Set crate-keys.give-command in config.yml.</gradient>"
+reload-success: "<gradient:#38b000:#70e000>Reloaded</gradient> <white>{trades}</white> <gradient:#38b000:#70e000>trades, config, lang and gui.</gradient>"
+reload-failed: "<gradient:#ff4d6d:#c9184a>Reload failed:</gradient> <white>{error}</white>"
+
+editor-created: "<gradient:#38b000:#70e000>Created trade</gradient> <white>{id}</white><gradient:#38b000:#70e000>. Opening the editor...</gradient>"
+editor-deleted: "<gradient:#ff4d6d:#c9184a>Deleted trade</gradient> <white>{id}</white><gradient:#ff4d6d:#c9184a>.</gradient>"
+editor-saved: "<gradient:#38b000:#70e000>Saved trade</gradient> <white>{id}</white><gradient:#38b000:#70e000>.</gradient>"
+editor-name-set: "<gradient:#38b000:#70e000>Display name updated.</gradient>"
+editor-trade-missing: "<gradient:#ff4d6d:#c9184a>That trade no longer exists.</gradient>"
+editor-id-invalid: "<gradient:#ff4d6d:#c9184a>Trade ids may only contain letters, numbers, underscores and dashes.</gradient>"
+editor-id-taken: "<gradient:#ff4d6d:#c9184a>A trade with that id already exists.</gradient>"
+editor-no-costs: "<gradient:#ff4d6d:#c9184a>A trade needs at least one cost before it can be saved.</gradient>"
+editor-no-rewards: "<gradient:#ff4d6d:#c9184a>A trade needs at least one reward before it can be saved.</gradient>"
+
+input-prompt: "<gradient:#ffb703:#fb8500>Type in chat:</gradient> <white>{prompt}</white> <gray>(or type</gray> <white>cancel</white> <gray>to abort)</gray>"
+input-cancelled: "<gradient:#adb5bd:#6c757d>Input cancelled.</gradient>"
+input-invalid: "<gradient:#ff4d6d:#c9184a>That value is not valid.</gradient>"
+input-invalid-number: "<gradient:#ff4d6d:#c9184a>Please enter a number.</gradient>"
+cost-added: "<gradient:#38b000:#70e000>Added cost:</gradient> <white>{cost}</white>"
+reward-added: "<gradient:#38b000:#70e000>Added reward:</gradient> <white>{reward}</white>"
+
+syntax-cost: "<gray>money:10000</gray> <dark_gray>|</dark_gray> <gray>oraxen:ruby 10</gray> <dark_gray>|</dark_gray> <gray>ecoitem:ruby 10</gray> <dark_gray>|</dark_gray> <gray>ecoarmor:abyssal:helmet 1</gray> <dark_gray>|</dark_gray> <gray>cratekey:adept 1</gray> <dark_gray>|</dark_gray> <gray>exp:30</gray>"
+syntax-reward: "<gray>money:10000</gray> <dark_gray>|</dark_gray> <gray>command:give %player% diamond 1</gray> <dark_gray>|</dark_gray> <gray>oraxen:ruby 5</gray> <dark_gray>|</dark_gray> <gray>ecoitem:ruby 5</gray> <dark_gray>|</dark_gray> <gray>ecoarmor:abyssal:helmet 1</gray> <dark_gray>|</dark_gray> <gray>cratekey:adept 1</gray> <dark_gray>|</dark_gray> <gray>exp:30</gray>"
+
+prompt-display-name: "display name (use < for colours, 'none' to reset)"
+prompt-permission: "permission node (or 'none')"
+prompt-cooldown: "cooldown in seconds (0 = none)"
+prompt-max-uses: "max uses per player (0 = unlimited)"
+prompt-category: "category name"
+prompt-order: "menu order (lower shows first)"
+prompt-new-id: "new trade id (a-z, 0-9, _ and -)"
+prompt-money: "money amount (e.g. 10000 or 10k)"
+prompt-command: "command (use %player% for the player)"
+prompt-id: "new id (e.g. ruby)"
+prompt-amount: "amount (e.g. 10)"
+
+trade-log-header: "<gradient:#3be8ff:#1b4fd8><bold>Trade log</bold></gradient> <dark_gray>|</dark_gray> <gray>{count} entr(ies), newest last</gray>"
+trade-log-empty: "<gradient:#adb5bd:#6c757d>No trades have been logged yet.</gradient>"
+trade-log-line: "<dark_gray>{line}</dark_gray>"
