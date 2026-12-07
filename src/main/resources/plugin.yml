@@ -1,5 +1,5 @@
 name: AbyssalDominionTrade
-version: 3.1.0
+version: 3.1.1
 main: com.abyssaldominion.trade.AbyssalTradePlugin
 api-version: '26.2'
 description: GUI driven trade menu with Oraxen, eco items, eco armour and crate key support.

@@ -28,3 +28,6 @@ __pycache__/
 *.py[cod]
 .idea/
 .vscode/
+
+# Ship an empty template, never a server's live trade data.
+!src/main/resources/trades.yml

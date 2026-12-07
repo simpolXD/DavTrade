@@ -1,0 +1,3 @@
+# DavTrade starts with no trades. Use /adtrade editor to create your own.
+# Existing server trades.yml files are not overwritten during upgrades.
+trades: {}
