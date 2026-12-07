@@ -1,5 +1,7 @@
 # DavTrade
 
+<img src="assets/dav-trade-icon.webp" width="96" height="96" alt="DavTrade icon">
+
 A configurable exchange menu: define the cost and reward for each trade, then let players browse and confirm trades in game.
 
 | Build detail | Value |
